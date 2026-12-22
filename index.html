@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Elhanan Times · Ahmed Elhanan, software developer</title>
+  <meta name="description" content="Ahmed Elhanan, Computer Science and Mathematics at the University of Toronto. Builder of Ladder, a C++20 matching engine that processes nearly 11 million orders a second, and Soulify, a privacy-first mental health app. Seeking a summer 2027 internship.">
+  <meta name="theme-color" content="#14110d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Elhanan Times">
+  <meta property="og:description" content="Local student builds exchange engine that matches nearly 11 million orders a second. Read the paper.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://aedebug.github.io/elhanan-times/">
+  <meta property="og:image" content="https://aedebug.github.io/elhanan-times/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Pick the experience before first paint so nothing flashes.
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var gl = false;
+      try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+      var plain = q.has('plain') || !gl || reduce;
+      if (q.has('3d') && gl) plain = false;
+      document.documentElement.className = plain ? 'mode-plain' : 'mode-3d';
+    })();
+  </script>
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+
+  <!-- Every page of the paper. In 3D mode these are photographed onto the paper
+       and shown flat while you read; in the plain version they are the page. -->
+  <main id="paper">
+
+    <!-- ═════════════════════════ A1 · FRONT PAGE ═════════════════════════ -->
+    <article class="page" id="a1" data-section="A1" data-title="Front Page">
+      <header class="masthead">
+        <div class="ear ear-left">
+          <span class="ear-label">Toronto Edition</span>
+          <span class="js-date-short">Monday</span>
+        </div>
+        <h1 class="nameplate">The Elhanan Times</h1>
+        <div class="ear ear-right">
+          <span class="ear-label">BTC/USDT · live</span>
+          <span class="js-btc">—</span>
+        </div>
+      </header>
+      <div class="dateline">
+        <span>Vol. I · No. 1</span>
+        <span class="js-date">Today</span>
+        <span>Price: free · Built in Toronto</span>
+      </div>
+      <nav class="index-strip" aria-label="Sections">
+        <a href="#a2" data-goto="a2"><b>A2</b> Ladder, the full story</a>
+        <a href="#a3" data-goto="a3"><b>A3</b> Soulify</a>
+        <a href="#b1" data-goto="b1"><b>B1</b> Business</a>
+        <a href="#c1" data-goto="c1"><b>C1</b> Opinion</a>
+        <a href="#d1" data-goto="d1"><b>D1</b> Classifieds</a>
+      </nav>
+
+      <section class="lead">
+        <p class="kicker">Technology · Systems</p>
+        <h2 class="headline hl-xl">Local Student Builds Exchange Engine That Matches Nearly 11&nbsp;Million Orders a Second</h2>
+        <p class="deck">Ladder Core, a C++20 matching engine, runs 4.1 times faster than its JavaScript twin, and a WebAssembly build of it trades against Binance's live order book in your browser</p>
+
+        <div class="lead-grid">
+          <figure class="photo photo-live">
+            <canvas class="live" data-live="book" width="960" height="560" aria-label="Live BTC/USDT order book depth, drawn as a halftone photo"></canvas>
+            <figcaption><b class="live-dot">LIVE</b> <span class="js-feed-caption">The BTC/USDT order book right now, rebuilt from Binance's feed and matched by Ladder's C++ engine compiled to WebAssembly, on your computer. Bids left in green, asks right in red.</span></figcaption>
+          </figure>
+
+          <div class="body-text">
+            <p><span class="dropcap">T</span><b>ORONTO</b> — Most exchange engines live in data centres. Ahmed Elhanan's runs in a browser tab.</p>
+            <p>Ladder Core is a C++20 matching engine that keeps orders in strict price-time priority, the rule real exchanges use: best price first and, at the same price, first come, first served.</p>
+            <p>On a benchmark of two million orders it processed 10.95&nbsp;million orders a second, with 99 percent finishing within 341 nanoseconds.</p>
+            <p>The picture beside this story is not a photo. It is Binance's live BTC/USDT book, turned into individual orders and matched by the same engine, compiled to WebAssembly and running on your machine as you read.</p>
+            <p>Every change to the code must pass 28 C++ tests and a check that its three engines produce byte-identical fills.</p>
+            <p class="jump">Continued on <a href="#a2" data-goto="a2">A2</a></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="front-lower">
+        <section class="second-story">
+          <p class="kicker">Health · Privacy</p>
+          <h2 class="headline hl-l">Hackathon App Reads Your Face, Then Keeps It to Itself</h2>
+          <div class="second-grid">
+            <figure class="photo photo-face">
+              <canvas class="live" data-live="face" width="420" height="460" aria-label="Halftone portrait that changes expression as you move the mouse"></canvas>
+              <figcaption>Move your mouse. Soulify reads expressions like this one entirely inside the browser.</figcaption>
+            </figure>
+            <div class="body-text">
+              <p><span class="dropcap">S</span>oulify, a mental health web app by a team of three that began as a 48-hour hackathon prototype, finished in the top five of 70 teams at a national hackathon.</p>
+              <p>It pairs an AI chat assistant with journaling and mood tracking, and reads facial expressions to help people put a name to what they feel.</p>
+              <p>The design choice that matters most: all of the face analysis runs on the user's own device. Webcam frames and face landmarks never leave the browser.</p>
+              <p class="jump">Full story, <a href="#a3" data-goto="a3">A3</a></p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <h3 class="box-title">By the Numbers</h3>
+          <dl class="numbers">
+            <div><dt>10.95M</dt><dd>orders per second, C++, 2M-order workload</dd></div>
+            <div><dt>341 ns</dt><dd>99th-percentile latency per order</dd></div>
+            <div><dt>4.1×</dt><dd>throughput of the JavaScript reference engine</dd></div>
+            <div><dt>3</dt><dd>engines (C++, WASM, JS) with byte-identical fills</dd></div>
+            <div><dt>0</dt><dd>heap allocations on the order path</dd></div>
+          </dl>
+          <p class="source">Source: Ladder's benchmark table, generated by script on GitHub Actions.</p>
+        </aside>
+      </div>
+
+      <section class="try-it">
+        <h3 class="box-title">Things to Try in This Paper</h3>
+        <ul>
+          <li><a href="#a2" data-goto="a2"><b>Place an order</b></a><span>Join the queue in a live Bitcoin order book. A2</span></li>
+          <li><a href="#c1" data-goto="c1"><b>Race the engine</b></a><span>How many orders fit in your reaction time? C1</span></li>
+          <li><a href="#c1" data-goto="c1"><b>Solve the mini</b></a><span>A crossword with five clues about the editor. C1</span></li>
+          <li><a href="#d1" data-goto="d1"><b>Tear off a strip</b></a><span>Pull a contact slip from the internship ad. D1</span></li>
+        </ul>
+      </section>
+
+      <a class="banner-ad" href="#d1" data-goto="d1">
+        <span class="banner-big">Seeking: Summer 2027 Internship</span>
+        <span class="banner-small">Software engineering · systems · trading tech. See Classifieds, D1</span>
+      </a>
+    </article>
+
+    <!-- ═════════════════════════ A2 · LADDER ═════════════════════════ -->
+    <article class="page" id="a2" data-section="A2" data-title="Ladder">
+      <header class="running-head">
+        <span>A2</span><span class="rh-name">The Elhanan Times</span><span class="js-date">Today</span>
+      </header>
+      <p class="kicker">Technology · Continued from A1</p>
+      <h2 class="headline hl-xl">Inside the Engine: How Ladder Matches an Order in 120&nbsp;Nanoseconds</h2>
+      <p class="deck">A tour of the data structures, the trick that turns Binance's snapshots into real queues, and the tests that keep three engines in agreement</p>
+
+      <div class="a2-grid">
+        <div class="cols-2 body-text a2-story">
+          <p><span class="dropcap">A</span> matching engine has one job: when a buy and a sell agree on price, trade them, in the right order. Ladder Core does it in a header-only C++20 library with no virtual calls and no allocation on the order path. On the two-million-order benchmark, half of all orders are matched within 120 nanoseconds.</p>
+          <p><b>The book.</b> Each side is a flat array of price levels, sorted so the best price sits at the end. New orders almost always land near the top of the book, so the common case touches the last few entries. Each level holds its orders in a first-in, first-out queue threaded through a pre-allocated pool by 32-bit indices instead of pointers.</p>
+          <p><b>Cancels.</b> An open-addressing hash map finds any order by ID in constant time, so pulling an order from the middle of a long queue costs the same as pulling it from the front.</p>
+          <p><b>Events.</b> Trades and cancels are reported to a listener chosen at compile time. There are no virtual calls.</p>
+          <p><b>Real queues from public data.</b> Binance's public feed shows how much is waiting at each price, not the individual orders. Ladder reads the top 20 price levels every 100 milliseconds. Ladder's synthesizer turns the changes between snapshots into adds, cancels and fills, so an order you place joins a real queue behind the market's own orders and fills only when real trades reach it.</p>
+          <p><b>Record and replay.</b> A recorder saves the live feed to a compact binary file. A replayer plays it back at 1×, 10× or full speed into any of the three engines.</p>
+          <p><b>Three engines, one answer.</b> The C++ engine, its WebAssembly build and a JavaScript reference engine replay the same recorded session on every push, and the build fails unless their fills match byte for byte. A randomized differential test runs 800,000 operations through the engine and a deliberately simple reference book, and compares every event. Builds run on GCC, Clang and MSVC, and a separate build runs every test under address and undefined-behaviour sanitizers.</p>
+        </div>
+
+        <aside class="a2-side">
+          <figure class="infographic" aria-label="How an order flows through Ladder">
+            <h3 class="box-title">How an Order Flows</h3>
+            <ol class="flow">
+              <li><b>Binance feed</b><span>top-20 depth every 100 ms, plus trades</span></li>
+              <li><b>L2 → L3 synthesizer</b><span>snapshots become individual orders</span></li>
+              <li class="flow-core"><b>Matching engine</b><span>C++ · WebAssembly · JavaScript</span></li>
+              <li><b>Fills and cancels</b><span>events, queue positions, P&amp;L</span></li>
+            </ol>
+            <p class="flow-side"><b>Off to the side:</b> recorder → binary <i>.ldr</i> file → replayer at 1×, 10× or max</p>
+          </figure>
+
+          <section class="coupon" id="mini-book" aria-label="Live mini order book">
+            <h3 class="coupon-title">✂ Try it: place an order</h3>
+            <p class="coupon-sub">A real BTC/USDT book running on Ladder's engine. Your order joins the queue.</p>
+            <div class="mb-book">
+              <div class="mb-head"><span>Price</span><span>Size</span></div>
+              <div class="mb-asks"></div>
+              <div class="mb-mid">—</div>
+              <div class="mb-bids"></div>
+            </div>
+            <div class="mb-controls">
+              <button type="button" class="mb-btn mb-buy" data-side="buy">Bid 0.01 BTC</button>
+              <button type="button" class="mb-btn mb-sell" data-side="sell">Offer 0.01 BTC</button>
+            </div>
+            <p class="mb-status" aria-live="polite">Joins at the best price on your side.</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="listings">
+        <h3 class="box-title">Engine Exchange · Closing Figures</h3>
+        <table class="stocks">
+          <thead>
+            <tr><th>Workload</th><th>Engine</th><th>Orders/s</th><th>p50</th><th>p99</th><th>p99.9</th><th>vs JS</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Synthetic 2M</td><td>C++</td><td>10.95M</td><td>120 ns</td><td>341 ns</td><td>581 ns</td><td class="up">▲ 4.1×</td></tr>
+            <tr><td>Synthetic 2M</td><td>C++ → WASM</td><td>4.05M</td><td>321 ns</td><td>862 ns</td><td>1.56 µs</td><td class="up">▲ 1.5×</td></tr>
+            <tr><td>Synthetic 2M</td><td>JavaScript</td><td>2.66M</td><td>360 ns</td><td>1.15 µs</td><td>2.48 µs</td><td>1.0×</td></tr>
+            <tr><td>BTCUSDT replay</td><td>C++</td><td>31.30M</td><td>60 ns</td><td>110 ns</td><td>151 ns</td><td class="up">▲ 4.1×</td></tr>
+            <tr><td>BTCUSDT replay</td><td>C++ → WASM</td><td>6.50M</td><td>181 ns</td><td>440 ns</td><td>862 ns</td><td class="down">▼ 0.9×</td></tr>
+            <tr><td>BTCUSDT replay</td><td>JavaScript</td><td>7.56M</td><td>171 ns</td><td>702 ns</td><td>1.71 µs</td><td>1.0×</td></tr>
+          </tbody>
+        </table>
+        <p class="source">Figures from Ladder's README, produced by its benchmark script. The recorded session is 63,357 events from Binance's BTCUSDT feed.</p>
+      </section>
+
+      <div class="a2-bottom">
+        <section class="corrections">
+          <h3 class="box-title">Corrections</h3>
+          <ul>
+            <li>Ladder's original JavaScript engine moved a resting order up the queue when trades hit its <i>own</i> side of the book, so orders could fill before reaching the front. Fixed in <code>307262c</code>, with a regression test.</li>
+            <li>The first benchmark measured a nearly empty book of about 74 orders, which flattered the result. The generator now holds about 20,000 resting orders.</li>
+            <li>The WebAssembly build accepted a NaN order ID and fractional quantities that the JavaScript engine rejected. Both now reject the same inputs with the same reasons.</li>
+            <li>A one-tick BTC spread was displayed as "0.00 bps". It is about 0.002 bps and is now shown as such.</li>
+          </ul>
+        </section>
+        <section class="links-box">
+          <h3 class="box-title">See for Yourself</h3>
+          <p><a href="https://aedebug.github.io/ladder/" target="_blank" rel="noopener">Live demo · aedebug.github.io/ladder</a></p>
+          <p><a href="https://github.com/AEdebug/ladder" target="_blank" rel="noopener">Source · github.com/AEdebug/ladder</a></p>
+          <p class="small">C++20 · WebAssembly · Node.js · WebSockets · CMake · Jest · GitHub Actions</p>
+        </section>
+      </div>
+    </article>
+
+    <!-- ═════════════════════════ A3 · SOULIFY ═════════════════════════ -->
+    <article class="page" id="a3" data-section="A3" data-title="Soulify">
+      <header class="running-head">
+        <span>A3</span><span class="rh-name">The Elhanan Times</span><span class="js-date">Today</span>
+      </header>
+      <p class="kicker">Health · Continued from A1</p>
+      <h2 class="headline hl-xl">The Mental Health App That Never Sends Your Face Anywhere</h2>
+      <p class="deck">Soulify reads expressions, keeps a journal and talks you through a rough day, and does its face analysis without a server</p>
+
+      <div class="a3-grid">
+        <figure class="photo photo-face-large">
+          <canvas class="live" data-live="face" width="560" height="620" aria-label="Halftone portrait that changes expression as you move the mouse"></canvas>
+          <figcaption>Move your mouse to change the expression. Soulify uses face-api.js and its own geometric checks, all running in the browser.</figcaption>
+        </figure>
+
+        <div class="cols-2 body-text a3-story">
+          <p><span class="dropcap">S</span>oulify started as a 48-hour prototype at a national hackathon, where a team of three placed in the top five of 70. Ahmed Elhanan built the face recognition system and the advice it gives. umg311 led the project and wrote the original backend, chat and journal. 1x8f made the breathing and balloon games.</p>
+          <p><b>The conversation.</b> An AI chat assistant keeps a persistent history of each conversation. A second, short model call acts as a yes-or-no classifier that notices when a conversation drifts to a new topic and relabels the thread.</p>
+          <p><b>The face.</b> Expression detection runs on face-api.js. Its output was systematically biased toward some expressions, so Elhanan layered geometric checks on top: how open the mouth is, the eye aspect ratio, and how far landmarks move from one frame to the next, with hand-tuned confidence weights to recover the signals the model missed.</p>
+          <p><b>The calm.</b> A breathing exercise (four seconds in, two held, four out) is timed with the browser's animation clock rather than a timer, so it doesn't drift. A balloon-popping game makes its sounds live with the Web Audio API.</p>
+          <p><b>The joins.</b> Elhanan's version gets the front end, the Flask back end and the interface working together as a live site. That meant guest sign-in, a Postgres database, new hosting, and a hunt for text that was invisible because the CSS used colour variables nobody had defined.</p>
+          <p>The app is live, with its AI replies now powered by Google's Gemini.</p>
+        </div>
+      </div>
+
+      <div class="a3-mid">
+        <section class="rules">
+          <h3 class="box-title">The Rules Behind the Reading</h3>
+          <table class="privacy-table">
+            <tr><td>Smiling</td><td>Happy score above 0.5. Overrules everything below.</td></tr>
+            <tr><td>Crying</td><td>Eyes open less than 0.15 of their width, and a sad score above 0.3.</td></tr>
+            <tr><td>Rubbing the face</td><td>Eyes and nose shift more than 2 pixels on average, for about five checks. Read as sad.</td></tr>
+            <tr><td>Surprise</td><td>Mouth open more than 0.15 of its width.</td></tr>
+            <tr><td>Bias correction</td><td>Anger is multiplied by 1.8 and neutral by 0.3 before anything is compared.</td></tr>
+          </table>
+          <p class="source">From facial_detection.html, github.com/AEdebug/Soulify</p>
+        </section>
+        <aside class="breathe" aria-label="A breathing exercise">
+          <h3 class="box-title">Take a Breath</h3>
+          <div class="breathe-stage">
+            <div class="breathe-ring"><div class="breathe-dot"></div></div>
+            <p class="breathe-words"><span>Breathe in</span><span>Hold</span><span>Breathe out</span></p>
+          </div>
+          <p class="small">Follow the circle: four seconds in, two held, four out, the same rhythm as Soulify's exercise.</p>
+        </aside>
+      </div>
+
+      <div class="a3-bottom">
+        <aside class="privacy">
+          <h3 class="box-title">What Leaves Your Browser</h3>
+          <table class="privacy-table">
+            <tr><td>Webcam frames</td><td class="never">Never</td></tr>
+            <tr><td>Face landmarks</td><td class="never">Never</td></tr>
+            <tr><td>Expression scores</td><td class="never">Never</td></tr>
+            <tr><td>Chat messages</td><td>Sent to the AI model to write a reply</td></tr>
+            <tr><td>Journal entries</td><td>Saved to your account</td></tr>
+          </table>
+        </aside>
+        <section class="features">
+          <h3 class="box-title">What's Inside</h3>
+          <ul class="ticks">
+            <li>Empathetic AI chat with conversation history</li>
+            <li>Journal with mood and tag tracking</li>
+            <li>In-browser facial emotion detection</li>
+            <li>Breathing exercise and calming activities</li>
+            <li>Accounts, or try it as a guest</li>
+          </ul>
+        </section>
+        <section class="links-box">
+          <h3 class="box-title">Try It</h3>
+          <p><a href="https://soulify-three.vercel.app" target="_blank" rel="noopener">Live demo · soulify-three.vercel.app</a></p>
+          <p><a href="https://github.com/AEdebug/Soulify" target="_blank" rel="noopener">Source · github.com/AEdebug/Soulify</a></p>
+          <p class="small">Python · Flask · SQLAlchemy · face-api.js · Canvas · Web Audio</p>
+          <p class="award">🏆 National Hackathon Finalist · Top 5 of 70</p>
+        </section>
+      </div>
+
+      <section class="face-steps">
+        <h3 class="box-title">How Soulify Reads a Face, Without Sending It Anywhere</h3>
+        <ol class="steps">
+          <li><b>Camera frame</b><span>The webcam image is read into a canvas inside the tab.</span></li>
+          <li><b>face-api.js</b><span>A model in the browser finds 68 landmarks and scores each expression.</span></li>
+          <li><b>Geometric checks</b><span>Mouth opening, eye aspect ratio and landmark movement correct the model's bias.</span></li>
+          <li><b>Mood</b><span>The weighted result is shown on screen. Nothing from the camera is uploaded or stored.</span></li>
+        </ol>
+      </section>
+    </article>
+
+    <!-- ═════════════════════════ B1 · BUSINESS ═════════════════════════ -->
+    <article class="page" id="b1" data-section="B1" data-title="Business">
+      <header class="running-head">
+        <span>B1</span><span class="rh-name">The Elhanan Times · Business</span><span class="js-date">Today</span>
+      </header>
+      <h2 class="section-flag">Business</h2>
+
+      <div class="b1-grid">
+        <section class="b1-lead">
+          <p class="kicker">Startups · AI</p>
+          <h2 class="headline hl-l">SlateFront AI Takes Math Explainer Videos From a Prompt to Public Beta</h2>
+          <p class="deck">At Ampiere Labs, Elhanan helped keep a generative video pipeline running for live users</p>
+          <div class="cols-2 body-text">
+            <p><span class="dropcap">S</span>lateFront, built by Ampiere Labs, turns a math or physics question typed as a prompt into a narrated, animated explainer video.</p>
+            <p>Ahmed Elhanan contributed as a software developer from January 2024 to December 2025, through the platform's build-out to a public beta with live users.</p>
+            <p>The work centred on reliability. Elhanan diagnosed and fixed critical API and deployment failures across the generation pipeline, keeping the live product available around the clock.</p>
+            <p>Elhanan also refactored frontend components in the prompt-to-video workspace, improving usability and eliminating rendering defects.</p>
+          </div>
+        </section>
+
+        <aside class="markets">
+          <h3 class="box-title">Markets</h3>
+          <div class="ticker-big">
+            <span class="tk-sym">BTC/USDT</span>
+            <span class="tk-px js-btc">—</span>
+          </div>
+          <canvas class="live spark" data-live="spark" width="640" height="300" aria-label="Chart of the BTC/USDT price since you opened the page"></canvas>
+          <p class="small">Live mid price from the order book matched by Ladder's engine in this page.</p>
+          <table class="stocks compact">
+            <tr><td>Spread</td><td class="js-spread">—</td></tr>
+            <tr><td>Resting orders</td><td class="js-orders">—</td></tr>
+            <tr><td>Engine</td><td class="js-engine">C++ → WASM</td></tr>
+          </table>
+        </aside>
+      </div>
+
+      <div class="b1-row">
+        <section class="b1-edu">
+          <p class="kicker">Education</p>
+          <h2 class="headline hl-m">Toronto Student Takes On Computer Science and Mathematics, Both at Once</h2>
+          <div class="body-text">
+            <p>Elhanan is in the first year of an Honours Bachelor of Science at the University of Toronto, with a double major in Computer Science and Mathematics, expected to finish in May 2030.</p>
+            <p>Elhanan speaks English, Arabic and French.</p>
+          </div>
+        </section>
+
+        <section class="skills">
+          <h3 class="box-title">Skills Directory</h3>
+          <table class="stocks directory">
+            <tr><th>Languages</th><td>C++ · JavaScript (ES6+) · Python · Java · SQL · HTML5 · CSS3</td></tr>
+            <tr><th>Systems</th><td>WebAssembly (Emscripten) · CMake · Node.js · WebSockets · Socket.IO · Flask · SQLAlchemy · SQLite · REST</td></tr>
+            <tr><th>Frontend &amp; tools</th><td>Canvas · Web Audio · Jinja · Jest · Git · GitHub Actions · ASan/UBSan</td></tr>
+            <tr><th>Concepts</th><td>Data structures &amp; algorithms · low-latency systems · market microstructure · computer vision · prompt engineering</td></tr>
+          </table>
+        </section>
+      </div>
+
+      <section class="code-of-day">
+        <h3 class="box-title">Code of the Day</h3>
+        <p class="small">From Ladder Core: an order never allocates. It is taken from a pool and threaded into its price level's queue by index.</p>
+<pre><code>struct Order {
+  OrderId       id;
+  Price         price;
+  Qty           qty;    // remaining quantity
+  Timestamp     ts;     // time it joined the queue (priority time)
+  std::uint32_t prev;   // neighbour towards the front of the queue (older)
+  std::uint32_t next;   // neighbour towards the back of the queue (newer); free-list link when unused
+  OwnerId       owner;
+  Side          side;
+};</code></pre>
+        <p class="small code-note">And the front door. Every limit order passes these checks before it touches the book:</p>
+<pre><code>// Limit order: matches anything at `price` or better, rests the remainder.
+bool add_limit(OrderId id, OwnerId owner, Side side, Price price, Qty qty, Timestamp ts) {
+  if (id == kInvalidOrderId) return reject(id, RejectReason::InvalidId);
+  if (qty &lt;= 0) return reject(id, RejectReason::InvalidQty);
+  if (price &lt;= 0) return reject(id, RejectReason::InvalidPrice);
+  if (index_.contains(id)) return reject(id, RejectReason::DuplicateId);
+  // Check capacity before matching so an order is never half-executed and
+  // then unable to rest.
+  if (pool_.full()) return reject(id, RejectReason::PoolExhausted);
+
+  listener_.on_accept(id, side, OrderType::Limit, price, qty, owner);
+  enter(id, owner, side, price, qty, ts);
+  return true;
+}</code></pre>
+        <p class="source">core/include/ladder/order_pool.hpp and order_book.hpp, github.com/AEdebug/ladder</p>
+      </section>
+
+      <section class="timeline-box">
+        <h3 class="box-title">The Record</h3>
+        <ol class="timeline">
+          <li><b>Jan 2024</b><span>Joins Ampiere Labs as a software developer on SlateFront AI</span></li>
+          <li><b>Dec 2025</b><span>Finishes at Ampiere Labs, with SlateFront in public beta</span></li>
+          <li><b>Sept 2026</b><span>Starts Honours BSc, Computer Science and Mathematics, U of T</span></li>
+          <li><b>Summer 2027</b><span>Looking for an internship. See the Classifieds, D1</span></li>
+          <li><b>May 2030</b><span>Expected to graduate</span></li>
+        </ol>
+      </section>
+    </article>
+
+    <!-- ═════════════════════════ C1 · OPINION ═════════════════════════ -->
+    <article class="page" id="c1" data-section="C1" data-title="Opinion">
+      <header class="running-head">
+        <span>C1</span><span class="rh-name">The Elhanan Times · Opinion</span><span class="js-date">Today</span>
+      </header>
+      <h2 class="section-flag">Opinion</h2>
+
+      <div class="c1-grid">
+        <section class="editorial">
+          <p class="kicker">The Editorial</p>
+          <div class="columnist">
+            <figure><canvas data-photo="150,142,160,176" data-cell="4" width="240" height="264" role="img" aria-label="Halftone headshot of Ahmed Elhanan"></canvas></figure>
+            <div>
+              <h2 class="headline hl-l">If You Can't Reproduce the Number, Don't Print It</h2>
+              <p class="byline">By Ahmed Elhanan</p>
+            </div>
+          </div>
+          <div class="cols-2 body-text">
+            <p><span class="dropcap">T</span>he first time I benchmarked Ladder, the number was wonderful. It was also meaningless. My synthetic workload added and removed orders at random rates, and the book quietly settled at about 74 resting orders. Every operation hit a structure small enough to live in the fastest cache on the chip.</p>
+            <p>Nothing was wrong with the timer. The test was measuring a market that doesn't exist.</p>
+            <p>The fix was boring, which is the point. The generator now watches how many of its own orders are resting and adjusts its mix to hold about 20,000 orders over a few hundred price levels. The throughput figure fell, and it became true.</p>
+            <p>Since then I've followed three rules. The table in the README is written by a script, not by me. Every speed figure on the front page of this paper comes from that table. And when I find a bug, it goes in the Corrections box, not under the rug.</p>
+            <p>Fast is easy to claim. The work is in making it checkable.</p>
+          </div>
+          <blockquote class="pullquote">"Fast is easy to claim. The work is in making it checkable."</blockquote>
+        </section>
+
+        <section class="column challenge">
+          <p class="kicker">The Challenge</p>
+          <h2 class="headline hl-m">You Against the Engine</h2>
+          <div class="body-text">
+            <p>Press the box to start. When it turns black, press it again as fast as you can.</p>
+          </div>
+          <button type="button" class="rx-box" data-phase="idle">Start</button>
+          <p class="rx-status" aria-live="polite"></p>
+          <table class="stocks compact rx-table">
+            <tr><td>Ladder Core, typical order</td><td>120 ns</td></tr>
+            <tr><td>Ladder Core, 99th percentile</td><td>341 ns</td></tr>
+            <tr><td><b>You, best so far</b></td><td><b class="js-rx-best">not set</b></td></tr>
+          </table>
+          <p class="source">A nanosecond is a millionth of a millisecond. Not a fair fight: your time also includes your screen and mouse. Engine figures are the C++ build on Ladder's two-million-order benchmark.</p>
+        </section>
+      </div>
+
+      <section class="crossword">
+        <h3 class="box-title">The Mini · Five Clues About the Editor</h3>
+        <div class="xw-wrap">
+          <div class="xw-grid" role="group" aria-label="Crossword grid"></div>
+          <div class="xw-clues">
+            <h4>Across</h4>
+            <ol><li value="5">What the engine never does on the order path: heap ___ (10)</li></ol>
+            <h4>Down</h4>
+            <ol>
+              <li value="1">This paper's matching engine, or a way up (6)</li>
+              <li value="2">The University of Toronto's city (7)</li>
+              <li value="3">How the C++ engine runs in your browser, for short (4)</li>
+              <li value="4">Soulify's hackathon finish: top ___ (4)</li>
+            </ol>
+            <p class="xw-status" aria-live="polite"></p>
+            <p class="small answers">Answers: <span class="upside-down">Allocation · Ladder · Toronto · Wasm · Five</span></p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ═════════════════════════ D1 · CLASSIFIEDS ═════════════════════════ -->
+    <article class="page" id="d1" data-section="D1" data-title="Classifieds">
+      <header class="running-head">
+        <span>D1</span><span class="rh-name">The Elhanan Times · Classifieds</span><span class="js-date">Today</span>
+      </header>
+      <h2 class="section-flag">Classifieds</h2>
+
+      <section class="seeking">
+        <p class="seeking-label">Seeking</p>
+        <h2 class="seeking-title">Summer 2027 Internship</h2>
+        <p class="seeking-body">Software engineering, systems or trading technology. First-year Computer Science and Mathematics, University of Toronto. Writes C++ that is measured, tested and fast. Ships things people can try. Based in Toronto.</p>
+        <p class="seeking-cta"><a href="Ahmed_Elhanan_Resume.pdf" target="_blank" rel="noopener">Download the résumé (PDF)</a></p>
+
+        <div class="tearoffs" aria-label="Contact details. Pull a strip to take it.">
+          <a class="strip" href="mailto:ahmedelhanan08@gmail.com"><span>Email · ahmedelhanan08@gmail.com</span></a>
+          <a class="strip" href="https://linkedin.com/in/ahmed-elhanan" target="_blank" rel="noopener"><span>LinkedIn · in/ahmed-elhanan</span></a>
+          <a class="strip" href="https://github.com/AEdebug" target="_blank" rel="noopener"><span>GitHub · AEdebug</span></a>
+          <a class="strip" href="Ahmed_Elhanan_Resume.pdf" target="_blank" rel="noopener"><span>Résumé · PDF</span></a>
+          <a class="strip" href="https://aedebug.github.io/ladder/" target="_blank" rel="noopener"><span>Ladder · live demo</span></a>
+          <a class="strip" href="https://soulify-three.vercel.app" target="_blank" rel="noopener"><span>Soulify · live demo</span></a>
+          <a class="strip" href="mailto:ahmedelhanan08@gmail.com"><span>Email · ahmedelhanan08@gmail.com</span></a>
+          <a class="strip" href="https://linkedin.com/in/ahmed-elhanan" target="_blank" rel="noopener"><span>LinkedIn · in/ahmed-elhanan</span></a>
+        </div>
+      </section>
+
+      <div class="ads">
+        <div class="ad"><h4>For Sale</h4><p>One matching engine, lightly used. 10.95M orders/s, no heap allocations on the order path, three engines that agree byte for byte. <a href="https://github.com/AEdebug/ladder" target="_blank" rel="noopener">Free to a good home.</a></p></div>
+        <div class="ad"><h4>Lost &amp; Found</h4><p>LOST: one queue-priority bug, last seen moving orders up the wrong side of the book. FOUND: commit 307262c. Regression test attached.</p></div>
+        <div class="ad"><h4>Wanted</h4><p>Edge cases. Will trade unit tests. Especially interested in NaNs, fractions and anything a sanitizer complains about.</p></div>
+        <div class="ad"><h4>Services</h4><p>Translation offered: English, Arabic, French. Also C++, JavaScript and Python.</p></div>
+        <div class="ad"><h4>Announcements</h4><p>Soulify named a National Hackathon Finalist, top 5 of 70 teams. Built in 48 hours.</p></div>
+        <div class="ad"><h4>Events</h4><p>Live market, every day, all day: the BTC/USDT book on the front page. No ticket required.</p></div>
+      </div>
+
+      <section class="candidate">
+        <figure class="photo">
+          <canvas data-photo="84,96,316,304" data-cell="5" width="790" height="760" role="img" aria-label="Halftone portrait of Ahmed Elhanan in profile, wearing a varsity jacket, with mountains behind him"></canvas>
+          <figcaption>Ahmed Elhanan, editor, publisher and entire staff.</figcaption>
+        </figure>
+        <div class="candidate-text">
+          <p class="kicker">Personals</p>
+          <h2 class="headline hl-l">Student, 11 Million Orders a Second, Seeks Team</h2>
+          <div class="body-text">
+            <p>First-year Computer Science and Mathematics at the University of Toronto. Built <a href="#a2" data-goto="a2">an exchange engine</a> that runs in this newspaper and the face recognition in <a href="#a3" data-goto="a3">a mental health app</a> that never uploads your face. Two years contributing to <a href="#b1" data-goto="b1">an AI startup</a> before university.</p>
+            <p>Speaks English, Arabic and French. Publishes corrections.</p>
+          </div>
+          <p class="candidate-cta"><a href="mailto:ahmedelhanan08@gmail.com?subject=Your%20ad%20in%20The%20Elhanan%20Times">Answer this ad</a></p>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <p>The Elhanan Times is set in UnifrakturMaguntia, Playfair Display, Source Serif 4 and Oswald, and printed in Three.js. Every speed figure in this edition comes from Ladder's published benchmark.</p>
+        <p>© <span class="js-year">2026</span> Ahmed Elhanan · Toronto</p>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Reading view: the current page, shown flat over the 3D paper. -->
+  <div id="reader" tabindex="-1"><div class="sheet"></div></div>
+
+  <div id="hud">
+    <div class="desk-keys" role="group" aria-label="Things on the desk">
+      <button type="button" data-act="paper">Read the paper</button>
+      <button type="button" data-act="phone">Pick up the phone</button>
+      <button type="button" data-act="mug">Drink from the mug</button>
+      <button type="button" data-act="lamp">Switch the lamp</button>
+    </div>
+    <a class="hud-btn hud-plain" href="?plain">Skip to plain version</a>
+    <button type="button" class="hud-btn hud-sound" aria-pressed="false" title="Sound">🔇 Sound off</button>
+    <div class="hud-nav" hidden>
+      <button type="button" class="nav-btn nav-prev" aria-label="Previous page">‹</button>
+      <div class="nav-label"><b class="nav-section">A1</b> <span class="nav-title">Front Page</span><span class="nav-dots"></span></div>
+      <button type="button" class="nav-btn nav-next" aria-label="Next page">›</button>
+    </div>
+    <button type="button" class="hud-btn hud-close" hidden title="Close the paper (Esc)">✕<span> Close</span></button>
+    <p class="hint on" aria-live="polite">Printing today's edition…</p>
+    <div class="score" hidden></div>
+  </div>
+
+  <!-- The phone's contact screen. The 3D phone flies up to your face showing a
+       drawing of this; then this real, clickable copy is laid exactly over it. -->
+  <div id="phone-ui" role="dialog" aria-modal="true" aria-label="Contact Ahmed Elhanan" hidden>
+    <div class="pu-screen">
+      <span class="pu-time js-pu-time">00:00</span><span class="pu-net">5G</span>
+      <div class="pu-avatar" aria-hidden="true"></div>
+      <h3 class="pu-name">Ahmed Elhanan</h3>
+      <p class="pu-sub">CS &amp; Math · University of Toronto</p>
+      <p class="pu-seek">Seeking a Summer 2027 internship</p>
+      <a class="pu-btn" style="--i:0" href="mailto:ahmedelhanan08@gmail.com"><b>@</b><span>Email</span></a>
+      <a class="pu-btn" style="--i:1" href="https://linkedin.com/in/ahmed-elhanan" target="_blank" rel="noopener"><b>in</b><span>LinkedIn</span></a>
+      <a class="pu-btn" style="--i:2" href="https://github.com/AEdebug" target="_blank" rel="noopener"><b>{ }</b><span>GitHub</span></a>
+      <a class="pu-btn" style="--i:3" href="Ahmed_Elhanan_Resume.pdf" target="_blank" rel="noopener"><b>CV</b><span>Résumé</span></a>
+      <div class="pu-list">
+        <a href="https://aedebug.github.io/ladder/" target="_blank" rel="noopener">Ladder · live demo <i>›</i></a>
+        <a href="https://soulify-three.vercel.app" target="_blank" rel="noopener">Soulify · live demo <i>›</i></a>
+      </div>
+      <p class="pu-hint">Tap outside to put it down</p>
+      <button type="button" class="pu-home" aria-label="Put the phone down"></button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
